@@ -27,6 +27,8 @@ BRANCH_RE = re.compile(r"^[\w./-]+$")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-insecure-key-for-local-testing")
+# 同じホストの別ポートのアプリと cookie を上書きし合わないように、名前を分ける
+app.config["SESSION_COOKIE_NAME"] = "wbhist_session"
 app.permanent_session_lifetime = timedelta(days=30)
 
 
