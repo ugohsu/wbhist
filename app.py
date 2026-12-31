@@ -30,6 +30,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-insecure-key-for-local-testin
 # 同じホストの別ポートのアプリと cookie を上書きし合わないように、名前を分ける
 app.config["SESSION_COOKIE_NAME"] = "wbhist_session"
 app.permanent_session_lifetime = timedelta(days=30)
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE") == "1"
 
 
 def safe_next_path(value, default):

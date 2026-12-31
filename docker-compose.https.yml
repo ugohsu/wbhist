@@ -1,11 +1,14 @@
-# https の入口を足す（使う環境だけ）。.env に次を書くと、docker compose がこのファイルも読む:
+# 入口を http から https に替える（使う環境だけ。Docker Compose 2.24.4 以上）。.env に次を書くと、docker compose がこのファイルも読む:
 #   COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml
 #   CERT_DIR=<server.crt と server.key に当たる 2 つのファイルのあるディレクトリ>
 services:
+  app:
+    environment:
+      COOKIE_SECURE: "1"      # ログインの cookie を https でだけ送る
   nginx:
-    ports:
+    ports: !override          # http の 5001 は開けない
       - "${HTTPS_PORT:-5444}:443"
     volumes:
-      - ./nginx/https.conf:/etc/nginx/conf.d/https.conf:ro
+      - ./nginx/https.conf:/etc/nginx/conf.d/default.conf:ro
       - ${CERT_DIR:?.env に CERT_DIR を書いてください}/${CERT_NAME:-server}.crt:/etc/nginx/certs/server.crt:ro
       - ${CERT_DIR}/${CERT_NAME:-server}.key:/etc/nginx/certs/server.key:ro

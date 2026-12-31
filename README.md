@@ -28,10 +28,10 @@ docker compose up -d --build
 ブラウザで `http://<server-ip>:5001` を開く（VPN 内からのみアクセス可能。
 `APP_PASSWORD` に設定した共有パスワードでログインする）。
 
-### https も使う（任意）
+### https だけにする（任意）
 
 証明書と鍵を用意し、`.env` に `COMPOSE_FILE`・`CERT_DIR`・`CERT_NAME` を書いて（`.env.example` の末尾）`docker compose up -d` すると、
-http の 5001 と並べて https を 5444 で出す。書かなければ http だけで動く。証明書を入れ替えたら
+http の 5001 の代わりに、https を 5444 で出す。書かなければ http だけで動く。証明書を入れ替えたら
 `docker compose up -d --force-recreate nginx`。
 
 ## 環境変数（`.env`）
