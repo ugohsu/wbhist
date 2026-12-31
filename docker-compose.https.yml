@@ -1,0 +1,11 @@
+# https の入口を足す（使う環境だけ）。.env に次を書くと、docker compose がこのファイルも読む:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml
+#   CERT_DIR=<server.crt と server.key に当たる 2 つのファイルのあるディレクトリ>
+services:
+  nginx:
+    ports:
+      - "${HTTPS_PORT:-5444}:443"
+    volumes:
+      - ./nginx/https.conf:/etc/nginx/conf.d/https.conf:ro
+      - ${CERT_DIR:?.env に CERT_DIR を書いてください}/${CERT_NAME:-server}.crt:/etc/nginx/certs/server.crt:ro
+      - ${CERT_DIR}/${CERT_NAME:-server}.key:/etc/nginx/certs/server.key:ro
